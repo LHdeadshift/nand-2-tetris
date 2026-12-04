@@ -1,0 +1,8 @@
+// Computer Chip - Tanish Kumar (2501730267)
+CHIP Computer {
+    IN reset;
+    PARTS:
+    ROM32K(address=pc, out=romInst);
+    CPU(inM=memOut, instruction=romInst, reset=reset, outM=cpuOutM, writeM=cpuWriteM, addressM=cpuAddrM, pc=pc);
+    Memory(in=cpuOutM, load=cpuWriteM, address=cpuAddrM, out=memOut);
+}

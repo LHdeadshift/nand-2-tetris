@@ -1,0 +1,38 @@
+// Hack CPU Implementation - Tanish Kumar (2501730267)
+CHIP CPU {
+    IN  inM[16], instruction[16], reset;
+    OUT outM[16], writeM, addressM[15], pc[15];
+
+    PARTS:
+    Not(in=instruction[15], out=notOp);
+    Mux16(a=instruction, b=aluOutBus, sel=instruction[15], out=inAReg);
+
+    And(a=instruction[15], b=instruction[5], out=cDestA);
+    Or(a=notOp, b=cDestA, out=enA);
+    ARegister(in=inAReg, load=enA, out=aOut, out[0..14]=addressM);
+
+    Mux16(a=aOut, b=inM, sel=instruction[12], out=aluYIn);
+
+    And(a=instruction[15], b=instruction[4], out=enD);
+    DRegister(in=aluOutBus, load=enD, out=dOut);
+
+    ALU(x=dOut, y=aluYIn,
+        zx=instruction[11], nx=instruction[10],
+        zy=instruction[9],  ny=instruction[8],
+        f=instruction[7],   no=instruction[6],
+        out=aluOutBus, out=outM, zr=zr, ng=ng);
+
+    And(a=instruction[15], b=instruction[3], out=writeM);
+
+    Or(a=zr, b=ng, out=zrOrNg);
+    Not(in=zrOrNg, out=posFlag);
+    And(a=instruction[2], b=ng, out=jmp1);
+    And(a=instruction[1], b=zr, out=jmp2);
+    And(a=instruction[0], b=posFlag, out=jmp3);
+    Or(a=jmp1, b=jmp2, out=jmp12);
+    Or(a=jmp12, b=jmp3, out=jmpAny);
+    And(a=instruction[15], b=jmpAny, out=pcLd);
+    Not(in=pcLd, out=pcIncr);
+
+    PC(in=aOut, load=pcLd, inc=pcIncr, reset=reset, out[0..14]=pc);
+}

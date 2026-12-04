@@ -1,0 +1,15 @@
+// Lab 4 Q4 - Memory-Mapped Keyboard & Screen I/O (Tanish 2501730267)
+(SCAN_KBD)
+@KBD
+D=M
+@DRAW_PIXELS
+D;JNE
+@SCREEN
+M=0
+@SCAN_KBD
+0;JMP
+(DRAW_PIXELS)
+@SCREEN
+M=-1
+@SCAN_KBD
+0;JMP

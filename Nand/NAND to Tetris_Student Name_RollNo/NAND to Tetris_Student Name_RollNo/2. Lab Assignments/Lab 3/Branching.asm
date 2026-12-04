@@ -1,0 +1,30 @@
+// Lab 3 Q1b - Minimum of Two Numbers using JLE (Tanish 2501730267)
+// R0 = 27, R1 = 16 -> stores smaller number (16) in R2
+@27
+D=A
+@R0
+M=D
+@16
+D=A
+@R1
+M=D
+@R0
+D=M
+@R1
+D=D-M
+@PICK_R0
+D;JLE
+@R1
+D=M
+@R2
+M=D
+@HALT_BR
+0;JMP
+(PICK_R0)
+@R0
+D=M
+@R2
+M=D
+(HALT_BR)
+@HALT_BR
+0;JMP

@@ -1,0 +1,30 @@
+// Lab 3 Q1c - Repeated Addition Loop: 7 * 4 = 28 (Tanish 2501730267)
+// Multiplies R0 (7) by R1 (4) using a loop and stores 28 in R2
+@7
+D=A
+@R0
+M=D
+@4
+D=A
+@R1
+M=D
+@cnt
+M=D
+@R2
+M=0
+(MULT_LOOP)
+@cnt
+D=M
+@STOP_MULT
+D;JEQ
+@R0
+D=M
+@R2
+M=D+M
+@cnt
+M=M-1
+@MULT_LOOP
+0;JMP
+(STOP_MULT)
+@STOP_MULT
+0;JMP

@@ -1,0 +1,14 @@
+@0
+D=M
+@NONZERO
+D;JNE
+@1
+M=0
+@HALT
+0;JMP
+(NONZERO)
+@1
+M=1
+(HALT)
+@HALT
+0;JMP
